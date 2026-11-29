@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>포스트모템 리포트 제출 | 게임콘텐츠스쿨 3학년</title>
+<meta name="description" content="2026_취업과창업을위한차세대게임포스트프로덕션(캡스톤디자인) 포스트모템 리포트 제출 게시판">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -15,7 +16,7 @@
   }
 
   header {
-    background: #1F3864;
+    background: #F15A22;
     color: white;
     padding: 2rem;
     text-align: center;
@@ -76,6 +77,24 @@
 
   .form-group {
     margin-bottom: 1.25rem;
+  }
+
+  .notice-box {
+    background: #fff8e1;
+    border: 1px solid #f3d27a;
+    border-radius: 8px;
+    padding: 0.9rem 1rem;
+    margin-bottom: 1.5rem;
+    font-size: 0.85rem;
+    line-height: 1.7;
+    color: #6b5200;
+  }
+
+  .notice-box strong { color: #8a4b00; }
+
+  .notice-box .no-pdf {
+    color: #c0392b;
+    font-weight: 700;
   }
 
   label {
@@ -458,7 +477,7 @@
 <header>
   <div class="school">청강문화산업대학교 게임콘텐츠스쿨 3학년</div>
   <h1>포스트모템 리포트 제출</h1>
-  <div class="subtitle">취업과창업을위한차세대게임창작프로젝트</div>
+  <div class="subtitle">2026_취업과창업을위한차세대게임포스트프로덕션(캡스톤디자인)</div>
 </header>
 
 <div class="container">
@@ -466,6 +485,14 @@
   <!-- 제출 폼 -->
   <div class="submit-card">
     <h2>리포트 제출</h2>
+
+    <div class="notice-box">
+      <strong>제출 전 확인해 주세요</strong><br>
+      · 제출 단위: <strong>팀 단위 1부</strong><br>
+      · 파일 형식: <strong>한글(.hwp) 또는 워드(.docx)</strong>로 제출해 주세요<br>
+      · <span class="no-pdf">PDF 파일은 제출하지 마세요</span><br>
+      · 최대 용량: <strong>50MB</strong>
+    </div>
 
     <div class="form-group">
       <label>팀명 <span class="required">*</span> <span style="font-weight:400;color:#aab0c8;font-size:0.8rem">형식: [팀번호]_팀명</span></label>
@@ -478,7 +505,7 @@
         <input type="file" id="fileInput">
         <div class="icon">📄</div>
         <p>클릭하거나 파일을 여기에 끌어다 놓으세요</p>
-        <div class="file-hint">모든 파일 형식 허용 | 최대 20MB</div>
+        <div class="file-hint">한글(.hwp) 또는 워드(.docx) 권장 · PDF 제출 금지 | 최대 50MB</div>
       </div>
       <div class="file-selected" id="fileSelected">
         <span>📎</span>
@@ -569,8 +596,13 @@ function updateSubmitBtn() {
 
 function setFile(file) {
   if (!file) return;
-  if (file.size > 20 * 1024 * 1024) {
-    alert('파일 크기는 최대 20MB까지 허용됩니다.');
+  if (file.size > 50 * 1024 * 1024) {
+    alert('파일 크기는 최대 50MB까지 허용됩니다.');
+    return;
+  }
+  if (/\.pdf$/i.test(file.name)) {
+    alert('PDF 파일은 제출할 수 없습니다.\n한글(.hwp) 또는 워드(.docx) 파일로 제출해 주세요.');
+    fileInput.value = '';
     return;
   }
   selectedFile = file;
